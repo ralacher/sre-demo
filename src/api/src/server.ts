@@ -88,6 +88,13 @@ app.post('/api/services/:serviceId/remediate', async (request: Request<{ service
   }
 })
 
+// Synthetic endpoints to generate specific telemetry signals for demo purposes.
+app.post('/api/signals/api-exception', (_request, _response) => {
+  // Throwing here ensures Express routes the error to the error handler,
+  // producing an exception trace in Application Insights.
+  throw new Error('Synthetic exception for demo')
+})
+
 app.use((error: unknown, _request: Request, response: Response, _next: NextFunction) => {
   const message = error instanceof Error ? error.message : 'Unexpected server error.'
   logger.error({ error }, 'Unhandled API error.')
