@@ -1,0 +1,25 @@
+name: sre-demo
+metadata:
+  template: sre-demo@0.0.1-beta
+infra:
+  provider: bicep
+  path: infra
+services:
+  frontend:
+    project: ./src/frontend
+    language: js
+    host: containerapp
+    apiVersion: 2025-01-01
+    docker:
+      path: ./Dockerfile
+      context: .
+      remoteBuild: true
+  api:
+    project: ./src/api
+    language: js
+    host: containerapp
+    apiVersion: 2025-01-01
+    docker:
+      path: ./Dockerfile
+      context: .
+      remoteBuild: true

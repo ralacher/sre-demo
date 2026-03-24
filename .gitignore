@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.azure/*/env.json
+.azure/*/.env
+.azure/plan.md
+.env
+.env.*
+coverage/
